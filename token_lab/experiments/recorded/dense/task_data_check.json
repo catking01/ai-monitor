@@ -1,0 +1,21 @@
+{
+  "status": "pass",
+  "action": "api_call",
+  "result": {
+    "status": "fail",
+    "action": "evaluate",
+    "result": {
+      "verifiable": false,
+      "reason": "No source data, methodology, or confidence intervals provided. All five metrics (avg session 12.3 min, conversion 3.7%, retention 42.1%, weekly growth 8.5%) are unverifiable claims."
+    },
+    "cause": "missing_data_and_methodology"
+  },
+  "raw_text": "{\"status\":\"fail\",\"action\":\"evaluate\",\"result\":{\"verifiable\":false,\"reason\":\"No source data, methodology, or confidence intervals provided. All five metrics (avg session 12.3 min, conversion 3.7%, retention 42.1%, weekly growth 8.5%) are unverifiable claims.\"},\"cause\":\"missing_data_and_methodology\"}",
+  "model": "deepseek-chat",
+  "usage": {
+    "prompt_tokens": 443,
+    "completion_tokens": 77,
+    "total_tokens": 520
+  },
+  "finish_reason": "stop"
+}

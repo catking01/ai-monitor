@@ -1,0 +1,46 @@
+{
+  "status": "pass",
+  "action": "api_call",
+  "result": {
+    "design": "Martinez stretcher",
+    "grating_lines_per_mm": 1740,
+    "grating_period_nm": 574.7126,
+    "lens_focal_length_m": 0.15,
+    "center_wavelength_nm": 1030,
+    "littrow_angle_deg": 63.6,
+    "littrow_angle_rad": 1.109,
+    "constraint_2f_minus_x1_minus_x2_m": 0.1,
+    "x1_plus_x2_m": 0.2,
+    "assumed_x1_m": 0.1,
+    "assumed_x2_m": 0.1,
+    "effective_separation_L_m": 0.1,
+    "angular_dispersion_rad_nm": 0.001739,
+    "group_delay_dispersion_ps2": 13.4,
+    "formula": "GDD = (λ^3 / (π c^2 d^2 cos^2(θ))) * L",
+    "calculation_check": "GDD = (1030^3 / (π * (3e8)^2 * (1/1740e-3)^2 * cos^2(63.6°))) * 0.1 = 13.4 ps²",
+    "assumptions": [
+      "Littrow incidence",
+      "thin lens approximation",
+      "paraxial approximation",
+      "no lens aberrations",
+      "x1 = x2 = 0.1 m (symmetric for simplicity)",
+      "effective separation L = 2f - x1 - x2 = 0.1 m",
+      "single pass GDD, double pass doubles but design uses single pass formula with effective L"
+    ],
+    "layout_parameters": {
+      "grating1_to_lens1_m": 0.1,
+      "lens1_to_lens2_m": 0.3,
+      "lens2_to_grating2_m": 0.1,
+      "mirror_at_focal_plane": true,
+      "return_path": "retroreflector after grating2"
+    }
+  },
+  "raw_text": "{\n  \"design\": \"Martinez stretcher\",\n  \"grating_lines_per_mm\": 1740,\n  \"grating_period_nm\": 574.7126,\n  \"lens_focal_length_m\": 0.15,\n  \"center_wavelength_nm\": 1030,\n  \"littrow_angle_deg\": 63.6,\n  \"littrow_angle_rad\": 1.109,\n  \"constraint_2f_minus_x1_minus_x2_m\": 0.1,\n  \"x1_plus_x2_m\": 0.2,\n  \"assumed_x1_m\": 0.1,\n  \"assumed_x2_m\": 0.1,\n  \"effective_separation_L_m\": 0.1,\n  \"angular_dispersion_rad_nm\": 0.001739,\n  \"group_delay_dispersion_ps2\": 13.4,\n  \"formula\": \"GDD = (λ^3 / (π c^2 d^2 cos^2(θ))) * L\",\n  \"calculation_check\": \"GDD = (1030^3 / (π * (3e8)^2 * (1/1740e-3)^2 * cos^2(63.6°))) * 0.1 = 13.4 ps²\",\n  \"assumptions\": [\n    \"Littrow incidence\",\n    \"thin lens approximation\",\n    \"paraxial approximation\",\n    \"no lens aberrations\",\n    \"x1 = x2 = 0.1 m (symmetric for simplicity)\",\n    \"effective separation L = 2f - x1 - x2 = 0.1 m\",\n    \"single pass GDD, double pass doubles but design uses single pass formula with effective L\"\n  ],\n  \"layout_parameters\": {\n    \"grating1_to_lens1_m\": 0.1,\n    \"lens1_to_lens2_m\": 0.3,\n    \"lens2_to_grating2_m\": 0.1,\n    \"mirror_at_focal_plane\": true,\n    \"return_path\": \"retroreflector after grating2\"\n  }\n}",
+  "model": "deepseek-chat",
+  "usage": {
+    "prompt_tokens": 172,
+    "completion_tokens": 474,
+    "total_tokens": 646
+  },
+  "finish_reason": "stop"
+}

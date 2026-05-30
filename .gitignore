@@ -1,0 +1,33 @@
+.DS_Store
+*.pyc
+__pycache__/
+.pytest_cache/
+*.zip
+
+# 嵌入仓库 (作为 submodule 或独立管理)
+ai_runtime/
+others/freellmapi/
+others/public-apis/
+others/specbind-lab/
+others/specbind/
+
+# 备份数据 (体积大)
+ai_backups_files/
+
+# 项目级 .claude (全局配置在 ~/.claude/)
+
+# .venv
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+logs/*.jsonl
+logs/*.db
+*.db
+*.db-wal
+*.db-shm
+telemetry/*.jsonl
+telemetry/*.json
+backups/
+*.pid
+*.lock

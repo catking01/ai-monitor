@@ -1,0 +1,172 @@
+agents:
+  - name: cursor
+    type: ide
+    include_keywords:
+      - "Cursor"
+    exclude_keywords:
+      - "CursorUIViewService"
+      - "TextInputUIMacHelper"
+    min_confidence: 0.5
+    mac_log_paths:
+      - "~/Library/Application Support/Cursor/logs"
+    log_extensions:
+      - .log
+      - .jsonl
+    log_patterns:
+      - "main.log"
+      - "sharedprocess.log"
+      - "renderer.log"
+      - "*.jsonl"
+
+  - name: lingma
+    type: ide
+    include_keywords:
+      - "Lingma"
+      - "lingma"
+    exclude_keywords:
+      - "TextInputUIMacHelper"
+    min_confidence: 0.5
+    mac_log_paths:
+      - "~/.lingma"
+      - "~/Library/Application Support/Lingma"
+      - "~/Library/Application Support/Lingma/logs"
+      - "~/Library/Application Support/Lingma/User/globalStorage"
+      - "~/Library/Application Support/Cursor/User/globalStorage/alibaba-cloud.tongyi-lingma"
+    log_extensions:
+      - .log
+      - .jsonl
+      - .txt
+    log_patterns:
+      - "main.log"
+      - "sharedprocess.log"
+      - "renderer.log"
+      - "*.jsonl"
+    sqlite_db:
+      - "~/.lingma/globalStorage/state.vscdb"
+
+  - name: trae
+    type: ide
+    include_keywords:
+      - "TRAE"
+      - "trae-sandbox"
+    exclude_keywords: []
+    min_confidence: 0.5
+    mac_log_paths:
+      - "~/Library/Application Support/TRAE SOLO CN/logs"
+    log_extensions:
+      - .log
+      - .jsonl
+    log_patterns:
+      - "main.log"
+      - "sharedprocess.log"
+      - "renderer.log"
+      - "dynamicConfig.log"
+      - "*.jsonl"
+
+  - name: chatgpt_desktop
+    type: app
+    include_keywords:
+      - "ChatGPT"
+      - "ChatGPTHelper"
+    exclude_keywords:
+      - ".lingma"
+      - "Codex.app"
+      - "SkyComputerUseClient"
+      - "node_repl"
+    min_confidence: 0.7
+    mac_log_paths:
+      - "~/Library/Application Support/ChatGPT"
+      - "~/Library/Group Containers/group.com.openai.chatgpt"
+      - "~/Library/Containers/com.openai.chatgpt/Data/Library/Application Support"
+    log_extensions:
+      - .log
+      - .jsonl
+      - .txt
+
+  - name: chatgpt_web_or_client_bridge
+    type: bridge
+    include_keywords:
+      - "ai 自动化"
+      - "Ai token"
+      - "自动化脚本"
+    exclude_keywords:
+      - "ai_runtime_monitor"
+      - "Ai token使用监测"
+      - "streamlit"
+      - "run_all.sh"
+      - "dashboard/app.py"
+      - "process_collector.py"
+      - "log_collector.py"
+      - "event_normalizer.py"
+    min_confidence: 0.3
+    mac_log_paths:
+      - "~/Library/Application Support/ChatGPT"
+      - "~/Library/Containers/com.openai.chat/Data"
+      - "~/.chatgpt"
+      - "~/Desktop/ai 自动化"
+      - "~/Desktop/Ai token使用监测"
+      - "~/Desktop/test/自动化脚本"
+    log_extensions:
+      - .log
+      - .jsonl
+      - .txt
+      - .py
+      - .sh
+
+  - name: codex
+    type: cli
+    include_keywords:
+      - "Codex"
+      - "codex"
+    exclude_keywords:
+      - ".lingma"
+      - "ChatGPT.app"
+      - "SkyComputerUseClient"
+      - "node_repl"
+      - "chrome_crashpad_handler"
+    min_confidence: 0.7
+    mac_log_paths:
+      - "~/.codex"
+    log_extensions:
+      - .log
+      - .jsonl
+      - .txt
+    log_patterns:
+      - "session_index.jsonl"
+      - "codex-tui.log"
+    sqlite_db:
+      - "~/.codex/logs_2.sqlite"
+
+  - name: claude_code
+    type: cli
+    include_keywords:
+      - "claude"
+    exclude_keywords:
+      - "ChatGPT"
+      - "Codex"
+      - "Cursor"
+      - "TRAE"
+      - "Trae"
+    min_confidence: 0.5
+    mac_log_paths:
+      - "~/.claude"
+    log_extensions:
+      - .log
+      - .jsonl
+      - .txt
+    log_patterns:
+      - "history.jsonl"
+
+  - name: ollama
+    type: local_model
+    include_keywords:
+      - "ollama"
+    exclude_keywords: []
+    min_confidence: 0.5
+    mac_log_paths:
+      - "~/.ollama"
+    log_extensions:
+      - .log
+      - .jsonl
+    log_patterns:
+      - "history"

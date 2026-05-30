@@ -1,0 +1,53 @@
+{
+  "paths": {
+    "events_jsonl": "./logs/events.jsonl",
+    "events_md": "./logs/events.md",
+    "metrics_jsonl": "./logs/metrics.jsonl",
+    "risks_jsonl": "./logs/risks.jsonl",
+    "state_file": "./logs/monitor_state.json",
+    "pid_file": "./logs/monitor.pid",
+    "summary_file": "./reports/risk_summary.md",
+    "backups_dir": "./backups"
+  },
+  "monitor": {
+    "poll_interval_sec": 2,
+    "window_sec": 60,
+    "dynamic_window_short_sec": 3600,
+    "dynamic_window_long_sec": 86400,
+    "alert_cooldown_sec": 60,
+    "long_active_cooldown_sec": 1800,
+    "session_rest_minutes": 90,
+    "forced_rest_minutes": 8,
+    "rate_limit_per_min_reference": 20,
+    "service_watch_interval_sec": 120,
+    "service_watch_proxy": "http://127.0.0.1:10808",
+    "freellm_url": "http://localhost:3001/v1",
+    "freellm_key": "freellmapi-default"
+  },
+  "risk_weights": {
+    "alpha": 0.35,
+    "beta": 0.25,
+    "gamma": 0.25,
+    "delta": 0.15
+  },
+  "thresholds": {
+    "burst_threshold": 0.7,
+    "entropy_min_threshold": 0.5,
+    "rate_limit_warn_threshold": 0.8,
+    "prompt_similarity_threshold": 0.85,
+    "risk_level_medium": 0.45,
+    "risk_level_high": 0.7
+  },
+  "notifications": {
+    "channels": ["macos"],
+    "macos_min_level": "medium",
+    "slack_min_level": "high",
+    "telegram_min_level": "high",
+    "slack_webhook": "",
+    "telegram_webhook": ""
+  },
+  "backup": {
+    "archive_keep_days": 14,
+    "compress_level": 6
+  }
+}

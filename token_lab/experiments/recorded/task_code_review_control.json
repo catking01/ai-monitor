@@ -1,0 +1,17 @@
+{
+  "status": "pass",
+  "action": "api_call",
+  "result": {
+    "bug": "除零错误",
+    "cause": "当 numbers 为空列表时，len(numbers) 为 0，导致 ZeroDivisionError",
+    "fix": "def get_average(numbers):\n    if not numbers:\n        return 0.0\n    return sum(numbers) / len(numbers)"
+  },
+  "raw_text": "```json\n{\"bug\":\"除零错误\",\"cause\":\"当 numbers 为空列表时，len(numbers) 为 0，导致 ZeroDivisionError\",\"fix\":\"def get_average(numbers):\\n    if not numbers:\\n        return 0.0\\n    return sum(numbers) / len(numbers)\"}\n```",
+  "model": "deepseek-chat",
+  "usage": {
+    "prompt_tokens": 833,
+    "completion_tokens": 66,
+    "total_tokens": 899
+  },
+  "finish_reason": "stop"
+}

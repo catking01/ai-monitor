@@ -1,0 +1,22 @@
+{
+  "status": "pass",
+  "action": "api_call",
+  "result": {
+    "status": "pass",
+    "action": "audit",
+    "result": {
+      "bug": "CW和CCW脉冲在YDF中不同位置相遇，当前代码使用统一增益系数，未分别计算各方向脉冲经历的增益。",
+      "cause": "物理假设错误：NALM九字腔中CW和CCW脉冲在YDF中传播方向相反，相遇点随脉冲位置变化，增益饱和程度不同，统一增益系数会忽略空间非对称性。",
+      "fix": "将YDF分段（至少2段），每段内分别计算CW和CCW脉冲的增益，基于各自经历的泵浦和信号强度更新增益系数。"
+    },
+    "cause": null
+  },
+  "raw_text": "{\"status\":\"pass\",\"action\":\"audit\",\"result\":{\"bug\":\"CW和CCW脉冲在YDF中不同位置相遇，当前代码使用统一增益系数，未分别计算各方向脉冲经历的增益。\",\"cause\":\"物理假设错误：NALM九字腔中CW和CCW脉冲在YDF中传播方向相反，相遇点随脉冲位置变化，增益饱和程度不同，统一增益系数会忽略空间非对称性。\",\"fix\":\"将YDF分段（至少2段），每段内分别计算CW和CCW脉冲的增益，基于各自经历的泵浦和信号强度更新增益系数。\"},\"cause\":null}",
+  "model": "deepseek-chat",
+  "usage": {
+    "prompt_tokens": 511,
+    "completion_tokens": 134,
+    "total_tokens": 645
+  },
+  "finish_reason": "stop"
+}

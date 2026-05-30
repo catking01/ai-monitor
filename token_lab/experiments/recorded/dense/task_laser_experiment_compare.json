@@ -1,0 +1,83 @@
+{
+  "status": "pass",
+  "action": "api_call",
+  "result": {
+    "status": "pass",
+    "action": "compare_simulation_experiment",
+    "result": {
+      "comparison": {
+        "output_energy": {
+          "simulation": "80-170 nJ",
+          "experiment": "63.1 nJ",
+          "deviation": "-21% to -63% (experiment below lower bound)",
+          "unit": "nJ"
+        },
+        "spectral_fwhm": {
+          "simulation": "3.2 nm",
+          "experiment": "2.73 nm",
+          "deviation": "-14.7%",
+          "unit": "nm"
+        },
+        "pulse_width": {
+          "simulation": "8.5 ps",
+          "experiment": "10.4 ps",
+          "deviation": "+22.4%",
+          "unit": "ps"
+        },
+        "net_gain": {
+          "simulation": "+0.3 dB",
+          "experiment": "not directly measured",
+          "deviation": "N/A",
+          "unit": "dB"
+        },
+        "spectral_side_peaks": {
+          "simulation": "not reported",
+          "experiment": "8 (fbw=0.42)",
+          "deviation": "N/A",
+          "unit": "count"
+        },
+        "mode_locking_filter_threshold": {
+          "simulation": "not reported",
+          "experiment": "<0.65 nm required",
+          "deviation": "N/A",
+          "unit": "nm"
+        }
+      },
+      "cause_analysis": {
+        "physical_factors": [
+          "filter bandwidth constraint (<0.65 nm) not modeled → restricts spectral width and energy",
+          "side-peak formation (fbw=0.42) indicates residual birefringence or etalon effect not in simulation",
+          "PBS feedback loop repair may not fully restore ideal gain; residual loss or polarization mismatch"
+        ],
+        "model_errors": [
+          "gain model overestimates net gain (+0.3 dB vs likely lower effective gain)",
+          "no filter bandwidth saturation or clipping implemented",
+          "pulse propagation model may neglect higher-order dispersion or nonlinearity at experimental power",
+          "side-peak dynamics not captured — missing multi-pulse or birefringent filtering physics"
+        ],
+        "measurement_errors": [
+          "energy measurement uncertainty (calorimeter vs photodiode)",
+          "spectrometer resolution may broaden/sharpen FWHM",
+          "autocorrelator fitting error for pulse width (sech² vs Gaussian assumption)"
+        ]
+      },
+      "model_improvement_suggestions": [
+        "add filter bandwidth saturation: clamp spectral FWHM to ≤0.65 nm when filter is active",
+        "implement birefringent filtering or etalon effect to reproduce side-peak count and spacing",
+        "calibrate gain model to match experimental output energy (63 nJ) by adjusting small-signal gain or saturation fluence",
+        "include higher-order dispersion (β3, β4) and self-steepening for pulse width accuracy",
+        "add multi-pulse instability detection to predict side-peak formation",
+        "validate net gain indirectly via slope efficiency measurement rather than assuming +0.3 dB",
+        "run sensitivity analysis: vary filter bandwidth, gain, and cavity length to match all four observables simultaneously"
+      ]
+    }
+  },
+  "raw_text": "{\"status\":\"pass\",\"action\":\"compare_simulation_experiment\",\"result\":{\"comparison\":{\"output_energy\":{\"simulation\":\"80-170 nJ\",\"experiment\":\"63.1 nJ\",\"deviation\":\"-21% to -63% (experiment below lower bound)\",\"unit\":\"nJ\"},\"spectral_fwhm\":{\"simulation\":\"3.2 nm\",\"experiment\":\"2.73 nm\",\"deviation\":\"-14.7%\",\"unit\":\"nm\"},\"pulse_width\":{\"simulation\":\"8.5 ps\",\"experiment\":\"10.4 ps\",\"deviation\":\"+22.4%\",\"unit\":\"ps\"},\"net_gain\":{\"simulation\":\"+0.3 dB\",\"experiment\":\"not directly measured\",\"deviation\":\"N/A\",\"unit\":\"dB\"},\"spectral_side_peaks\":{\"simulation\":\"not reported\",\"experiment\":\"8 (fbw=0.42)\",\"deviation\":\"N/A\",\"unit\":\"count\"},\"mode_locking_filter_threshold\":{\"simulation\":\"not reported\",\"experiment\":\"<0.65 nm required\",\"deviation\":\"N/A\",\"unit\":\"nm\"}},\"cause_analysis\":{\"physical_factors\":[\"filter bandwidth constraint (<0.65 nm) not modeled → restricts spectral width and energy\",\"side-peak formation (fbw=0.42) indicates residual birefringence or etalon effect not in simulation\",\"PBS feedback loop repair may not fully restore ideal gain; residual loss or polarization mismatch\"],\"model_errors\":[\"gain model overestimates net gain (+0.3 dB vs likely lower effective gain)\",\"no filter bandwidth saturation or clipping implemented\",\"pulse propagation model may neglect higher-order dispersion or nonlinearity at experimental power\",\"side-peak dynamics not captured — missing multi-pulse or birefringent filtering physics\"],\"measurement_errors\":[\"energy measurement uncertainty (calorimeter vs photodiode)\",\"spectrometer resolution may broaden/sharpen FWHM\",\"autocorrelator fitting error for pulse width (sech² vs Gaussian assumption)\"]},\"model_improvement_suggestions\":[\"add filter bandwidth saturation: clamp spectral FWHM to ≤0.65 nm when filter is active\",\"implement birefringent filtering or etalon effect to reproduce side-peak count and spacing\",\"calibrate gain model to match experimental output energy (63 nJ) by adjusting small-signal gain or saturation fluence\",\"include higher-order dispersion (β3, β4) and self-steepening for pulse width accuracy\",\"add multi-pulse instability detection to predict side-peak formation\",\"validate net gain indirectly via slope efficiency measurement rather than assuming +0.3 dB\",\"run sensitivity analysis: vary filter bandwidth, gain, and cavity length to match all four observables simultaneously\"]}}",
+  "model": "deepseek-chat",
+  "usage": {
+    "prompt_tokens": 533,
+    "completion_tokens": 582,
+    "total_tokens": 1115
+  },
+  "finish_reason": "stop"
+}

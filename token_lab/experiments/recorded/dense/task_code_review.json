@@ -1,0 +1,22 @@
+{
+  "status": "pass",
+  "action": "api_call",
+  "result": {
+    "status": "fail",
+    "action": "review",
+    "result": {
+      "bug": "当输入列表为空时，len(numbers) 为 0，导致 ZeroDivisionError",
+      "cause": "未处理空列表边界情况",
+      "fix": "def get_average(numbers):\n    if not numbers:\n        return 0\n    return sum(numbers) / len(numbers)"
+    },
+    "cause": null
+  },
+  "raw_text": "{\"status\":\"fail\",\"action\":\"review\",\"result\":{\"bug\":\"当输入列表为空时，len(numbers) 为 0，导致 ZeroDivisionError\",\"cause\":\"未处理空列表边界情况\",\"fix\":\"def get_average(numbers):\\n    if not numbers:\\n        return 0\\n    return sum(numbers) / len(numbers)\"},\"cause\":null}",
+  "model": "deepseek-chat",
+  "usage": {
+    "prompt_tokens": 389,
+    "completion_tokens": 77,
+    "total_tokens": 466
+  },
+  "finish_reason": "stop"
+}

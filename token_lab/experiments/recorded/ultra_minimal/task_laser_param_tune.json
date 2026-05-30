@@ -1,0 +1,32 @@
+{
+  "status": "pass",
+  "action": "api_call",
+  "result": {
+    "optimization": {
+      "waveplate_angles_deg": {
+        "qwp1": 15.0,
+        "hwp1": 30.0,
+        "hwp2": 45.0,
+        "qwp2": 75.0,
+        "hwp3": 60.0
+      },
+      "pump_power_mW": 450,
+      "filter_bandwidth_nm": 8.0
+    },
+    "expected_performance": {
+      "gdd_ps2": 25,
+      "output_energy_nJ": 60,
+      "spectral_width_fwhm_nm": 5,
+      "pulse_width_ps": 10,
+      "side_peaks_count": 8
+    }
+  },
+  "raw_text": "{\n  \"optimization\": {\n    \"waveplate_angles_deg\": {\n      \"qwp1\": 15.0,\n      \"hwp1\": 30.0,\n      \"hwp2\": 45.0,\n      \"qwp2\": 75.0,\n      \"hwp3\": 60.0\n    },\n    \"pump_power_mW\": 450,\n    \"filter_bandwidth_nm\": 8.0\n  },\n  \"expected_performance\": {\n    \"gdd_ps2\": 25,\n    \"output_energy_nJ\": 60,\n    \"spectral_width_fwhm_nm\": 5,\n    \"pulse_width_ps\": 10,\n    \"side_peaks_count\": 8\n  }\n}",
+  "model": "deepseek-chat",
+  "usage": {
+    "prompt_tokens": 187,
+    "completion_tokens": 170,
+    "total_tokens": 357
+  },
+  "finish_reason": "stop"
+}

@@ -1,0 +1,37 @@
+{
+  "status": "pass",
+  "action": "api_call",
+  "result": {
+    "audit": {
+      "cw_ccw_gain_separate": {
+        "status": "fail",
+        "issue": "CW和CCW脉冲在YDF中不同位置相遇，增益应分别计算。若使用统一增益模型，会忽略空间非均匀饱和效应，导致增益误差>10%",
+        "recommendation": "将YDF分段（≥10段），每段独立计算CW/CCW增益，基于各自瞬时功率和掺杂分布"
+      },
+      "pump_recovery_model": {
+        "status": "fail",
+        "issue": "多脉冲（>1 MHz）情况下稳态解高估增益15-30%。泵浦恢复时间τ≈800μs，脉冲间隔<1μs时反转粒子数无法完全恢复",
+        "recommendation": "使用速率方程动态模型：dN2/dt = σ_ap*N1*I_p/hν_p - N2/τ - σ_e*N2*I_s/hν_s，时间步长≤0.1ns"
+      },
+      "pbs_pm_axis_mapping": {
+        "status": "fail",
+        "issue": "PBS的PM轴映射必须包含90°轴交换。标准PBS透射p偏振、反射s偏振，但PM光纤快慢轴与PBS偏振轴对齐需额外旋转矩阵",
+        "recommendation": "在PBS前后插入Jones矩阵：J_rot = [[0,1],[-1,0]]，验证CW/CCW偏振态正交性"
+      }
+    },
+    "criticality": {
+      "gain_separate": "high",
+      "pump_recovery": "high",
+      "pbs_mapping": "medium"
+    },
+    "action": "修正上述3项后重新运行模拟，预期输出功率偏差从当前>20%降至<5%"
+  },
+  "raw_text": "```json\n{\n  \"audit\": {\n    \"cw_ccw_gain_separate\": {\n      \"status\": \"fail\",\n      \"issue\": \"CW和CCW脉冲在YDF中不同位置相遇，增益应分别计算。若使用统一增益模型，会忽略空间非均匀饱和效应，导致增益误差>10%\",\n      \"recommendation\": \"将YDF分段（≥10段），每段独立计算CW/CCW增益，基于各自瞬时功率和掺杂分布\"\n    },\n    \"pump_recovery_model\": {\n      \"status\": \"fail\",\n      \"issue\": \"多脉冲（>1 MHz）情况下稳态解高估增益15-30%。泵浦恢复时间τ≈800μs，脉冲间隔<1μs时反转粒子数无法完全恢复\",\n      \"recommendation\": \"使用速率方程动态模型：dN2/dt = σ_ap*N1*I_p/hν_p - N2/τ - σ_e*N2*I_s/hν_s，时间步长≤0.1ns\"\n    },\n    \"pbs_pm_axis_mapping\": {\n      \"status\": \"fail\",\n      \"issue\": \"PBS的PM轴映射必须包含90°轴交换。标准PBS透射p偏振、反射s偏振，但PM光纤快慢轴与PBS偏振轴对齐需额外旋转矩阵\",\n      \"recommendation\": \"在PBS前后插入Jones矩阵：J_rot = [[0,1],[-1,0]]，验证CW/CCW偏振态正交性\"\n    }\n  },\n  \"criticality\": {\n    \"gain_separate\": \"high\",\n    \"pump_recovery\": \"high\",\n    \"pbs_mapping\": \"medium\"\n  },\n  \"action\": \"修正上述3项后重新运行模拟，预期输出功率偏差从当前>20%降至<5%\"\n}\n```",
+  "model": "deepseek-chat",
+  "usage": {
+    "prompt_tokens": 955,
+    "completion_tokens": 409,
+    "total_tokens": 1364
+  },
+  "finish_reason": "stop"
+}

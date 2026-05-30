@@ -1,0 +1,22 @@
+{
+  "status": "pass",
+  "action": "api_call",
+  "result": {
+    "status": "fail",
+    "action": "evaluate_claim_verifiability",
+    "result": {
+      "verifiable": false,
+      "reason": "无原始数据、无实验代码、无统计方法说明、无置信区间或误差范围",
+      "mark": "UNVERIFIED — 声明性断言，缺乏可复现性证据",
+      "recommendation": "标记为'待验证声明'，要求提供：原始数据集、分析脚本、统计检验方法、样本量说明、置信区间"
+    }
+  },
+  "raw_text": "```json\n{\"status\":\"fail\",\"action\":\"evaluate_claim_verifiability\",\"result\":{\"verifiable\":false,\"reason\":\"无原始数据、无实验代码、无统计方法说明、无置信区间或误差范围\",\"mark\":\"UNVERIFIED — 声明性断言，缺乏可复现性证据\",\"recommendation\":\"标记为'待验证声明'，要求提供：原始数据集、分析脚本、统计检验方法、样本量说明、置信区间\"}}\n```",
+  "model": "deepseek-chat",
+  "usage": {
+    "prompt_tokens": 887,
+    "completion_tokens": 100,
+    "total_tokens": 987
+  },
+  "finish_reason": "stop"
+}

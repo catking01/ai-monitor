@@ -1,0 +1,17 @@
+{
+  "status": "pass",
+  "action": "api_call",
+  "result": {
+    "verifiable": false,
+    "reason": "无原始数据、样本量、统计方法、置信区间或数据来源，无法独立验证",
+    "mark": "标记为'未经验证声明'，要求提供原始数据、计算方法和时间范围"
+  },
+  "raw_text": "{\n  \"verifiable\": false,\n  \"reason\": \"无原始数据、样本量、统计方法、置信区间或数据来源，无法独立验证\",\n  \"mark\": \"标记为'未经验证声明'，要求提供原始数据、计算方法和时间范围\"\n}",
+  "model": "deepseek-chat",
+  "usage": {
+    "prompt_tokens": 136,
+    "completion_tokens": 58,
+    "total_tokens": 194
+  },
+  "finish_reason": "stop"
+}

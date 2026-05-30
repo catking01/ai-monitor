@@ -1,0 +1,16 @@
+{
+  "status": "pass",
+  "action": "api_call",
+  "result": {
+    "query": "SELECT d.name AS department_name, e.name AS employee_name, e.salary FROM employees e JOIN departments d ON e.department_id = d.id WHERE e.salary = (SELECT MAX(e2.salary) FROM employees e2 WHERE e2.department_id = e.department_id)",
+    "explanation": "使用相关子查询找出每个部门内的最高工资，然后通过 JOIN 关联部门名称，WHERE 子句筛选出工资等于该部门最高工资的员工。若存在多个员工并列最高工资，则全部返回。"
+  },
+  "raw_text": "```json\n{\n  \"query\": \"SELECT d.name AS department_name, e.name AS employee_name, e.salary FROM employees e JOIN departments d ON e.department_id = d.id WHERE e.salary = (SELECT MAX(e2.salary) FROM employees e2 WHERE e2.department_id = e.department_id)\",\n  \"explanation\": \"使用相关子查询找出每个部门内的最高工资，然后通过 JOIN 关联部门名称，WHERE 子句筛选出工资等于该部门最高工资的员工。若存在多个员工并列最高工资，则全部返回。\"\n}\n```",
+  "model": "deepseek-chat",
+  "usage": {
+    "prompt_tokens": 879,
+    "completion_tokens": 122,
+    "total_tokens": 1001
+  },
+  "finish_reason": "stop"
+}

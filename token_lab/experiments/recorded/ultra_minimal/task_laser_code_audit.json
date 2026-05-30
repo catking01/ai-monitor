@@ -1,0 +1,38 @@
+{
+  "status": "pass",
+  "action": "api_call",
+  "result": {
+    "audit_issues": [
+      {
+        "id": 1,
+        "question": "CW和CCW脉冲在YDF中不同位置相遇，增益是否应该分别计算？",
+        "finding": "是。两脉冲在YDF中空间分离，增益饱和程度不同，需分别计算增益系数。",
+        "severity": "high",
+        "recommendation": "实现时对CW和CCW脉冲独立积分增益方程，使用局部反转粒子数分布。"
+      },
+      {
+        "id": 2,
+        "question": "泵浦恢复应使用动态模型还是稳态解？多脉冲情况下稳态是否会高估增益？",
+        "finding": "应使用动态模型。多脉冲时稳态解会高估增益，因忽略反转粒子数在脉冲间隔内的有限恢复时间。",
+        "severity": "high",
+        "recommendation": "采用速率方程动态求解反转粒子数，时间步长小于脉冲间隔。"
+      },
+      {
+        "id": 3,
+        "question": "PBS的PM轴映射是否考虑了90°轴交换？",
+        "finding": "需确认。标准PBS对PM光纤存在90°轴旋转，若未映射会导致偏振态错误。",
+        "severity": "medium",
+        "recommendation": "在PBS端口间加入琼斯矩阵：快轴旋转90°，并验证CW/CCW偏振一致性。"
+      }
+    ],
+    "summary": "三项关键物理假设均存在潜在偏差，建议修正增益计算、泵浦动态和偏振映射。"
+  },
+  "raw_text": "{\n  \"audit_issues\": [\n    {\n      \"id\": 1,\n      \"question\": \"CW和CCW脉冲在YDF中不同位置相遇，增益是否应该分别计算？\",\n      \"finding\": \"是。两脉冲在YDF中空间分离，增益饱和程度不同，需分别计算增益系数。\",\n      \"severity\": \"high\",\n      \"recommendation\": \"实现时对CW和CCW脉冲独立积分增益方程，使用局部反转粒子数分布。\"\n    },\n    {\n      \"id\": 2,\n      \"question\": \"泵浦恢复应使用动态模型还是稳态解？多脉冲情况下稳态是否会高估增益？\",\n      \"finding\": \"应使用动态模型。多脉冲时稳态解会高估增益，因忽略反转粒子数在脉冲间隔内的有限恢复时间。\",\n      \"severity\": \"high\",\n      \"recommendation\": \"采用速率方程动态求解反转粒子数，时间步长小于脉冲间隔。\"\n    },\n    {\n      \"id\": 3,\n      \"question\": \"PBS的PM轴映射是否考虑了90°轴交换？\",\n      \"finding\": \"需确认。标准PBS对PM光纤存在90°轴旋转，若未映射会导致偏振态错误。\",\n      \"severity\": \"medium\",\n      \"recommendation\": \"在PBS端口间加入琼斯矩阵：快轴旋转90°，并验证CW/CCW偏振一致性。\"\n    }\n  ],\n  \"summary\": \"三项关键物理假设均存在潜在偏差，建议修正增益计算、泵浦动态和偏振映射。\"\n}",
+  "model": "deepseek-chat",
+  "usage": {
+    "prompt_tokens": 204,
+    "completion_tokens": 341,
+    "total_tokens": 545
+  },
+  "finish_reason": "stop"
+}

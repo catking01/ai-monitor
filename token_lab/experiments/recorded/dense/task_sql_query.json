@@ -1,0 +1,21 @@
+{
+  "status": "pass",
+  "action": "api_call",
+  "result": {
+    "status": "pass",
+    "action": "generate_sql",
+    "result": {
+      "sql": "SELECT d.name AS department_name, e.name AS employee_name, e.salary\nFROM employees e\nJOIN departments d ON e.department_id = d.id\nWHERE e.salary = (\n    SELECT MAX(e2.salary)\n    FROM employees e2\n    WHERE e2.department_id = e.department_id\n);",
+      "explanation": "使用相关子查询找到每个部门最高工资，然后连接 departments 表获取部门名称。"
+    },
+    "cause": null
+  },
+  "raw_text": "{\"status\":\"pass\",\"action\":\"generate_sql\",\"result\":{\"sql\":\"SELECT d.name AS department_name, e.name AS employee_name, e.salary\\nFROM employees e\\nJOIN departments d ON e.department_id = d.id\\nWHERE e.salary = (\\n    SELECT MAX(e2.salary)\\n    FROM employees e2\\n    WHERE e2.department_id = e.department_id\\n);\",\"explanation\":\"使用相关子查询找到每个部门最高工资，然后连接 departments 表获取部门名称。\"},\"cause\":null}",
+  "model": "deepseek-chat",
+  "usage": {
+    "prompt_tokens": 435,
+    "completion_tokens": 114,
+    "total_tokens": 549
+  },
+  "finish_reason": "stop"
+}

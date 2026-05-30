@@ -1,0 +1,16 @@
+{
+  "status": "pass",
+  "action": "api_call",
+  "result": {
+    "bug": "未处理空列表导致的 ZeroDivisionError",
+    "fixed_code": "def get_average(numbers):\n    return sum(numbers) / len(numbers) if numbers else 0"
+  },
+  "raw_text": "```json\n{\n  \"bug\": \"未处理空列表导致的 ZeroDivisionError\",\n  \"fixed_code\": \"def get_average(numbers):\\n    return sum(numbers) / len(numbers) if numbers else 0\"\n}\n```",
+  "model": "deepseek-chat",
+  "usage": {
+    "prompt_tokens": 82,
+    "completion_tokens": 49,
+    "total_tokens": 131
+  },
+  "finish_reason": "stop"
+}

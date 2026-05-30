@@ -1,0 +1,24 @@
+{
+  "status": "pass",
+  "action": "api_call",
+  "result": {
+    "asymmetry_causes": [
+      "增益介质非均匀展宽导致增益谱不对称，左侧更强",
+      "Martinez展宽器引入的残余三阶色散(TOD)破坏Kelly边带对称性",
+      "自相位调制(SPM)与色散耦合产生光谱畸变，左侧能量更高"
+    ],
+    "tod_effect": "TOD使Kelly边带位置偏移，左侧边带间距增大、右侧减小，并引入额外振荡结构，加剧不对称",
+    "raman_effect": "拉曼效应通过受激拉曼散射转移能量至低频侧（长波方向），增强右侧旁峰，但本模拟中右侧更弱，表明拉曼贡献较小或被其他效应掩盖",
+    "gamma_effect": "不同非线性系数γ改变SPM强度：高γ增强光谱展宽和旁峰强度，低γ则减弱；γ不对称分布（如空间或时间上）可导致旁峰不对称",
+    "martinez_tod_impact": "Martinez展宽器在提供GDD的同时产生正TOD，该TOD使Kelly边带位置偏离对称分布，左侧边带向中心移动、右侧远离，直接贡献于旁峰不对称性",
+    "summary": "旁峰不对称主要由Martinez展宽器的TOD和增益谱不对称共同导致，拉曼效应影响较小，γ参数调节整体非线性强度"
+  },
+  "raw_text": "{\n  \"asymmetry_causes\": [\n    \"增益介质非均匀展宽导致增益谱不对称，左侧更强\",\n    \"Martinez展宽器引入的残余三阶色散(TOD)破坏Kelly边带对称性\",\n    \"自相位调制(SPM)与色散耦合产生光谱畸变，左侧能量更高\"\n  ],\n  \"tod_effect\": \"TOD使Kelly边带位置偏移，左侧边带间距增大、右侧减小，并引入额外振荡结构，加剧不对称\",\n  \"raman_effect\": \"拉曼效应通过受激拉曼散射转移能量至低频侧（长波方向），增强右侧旁峰，但本模拟中右侧更弱，表明拉曼贡献较小或被其他效应掩盖\",\n  \"gamma_effect\": \"不同非线性系数γ改变SPM强度：高γ增强光谱展宽和旁峰强度，低γ则减弱；γ不对称分布（如空间或时间上）可导致旁峰不对称\",\n  \"martinez_tod_impact\": \"Martinez展宽器在提供GDD的同时产生正TOD，该TOD使Kelly边带位置偏离对称分布，左侧边带向中心移动、右侧远离，直接贡献于旁峰不对称性\",\n  \"summary\": \"旁峰不对称主要由Martinez展宽器的TOD和增益谱不对称共同导致，拉曼效应影响较小，γ参数调节整体非线性强度\"\n}",
+  "model": "deepseek-chat",
+  "usage": {
+    "prompt_tokens": 217,
+    "completion_tokens": 297,
+    "total_tokens": 514
+  },
+  "finish_reason": "stop"
+}

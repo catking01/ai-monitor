@@ -1,0 +1,140 @@
+{
+  "status": "pass",
+  "action": "api_call",
+  "result": {
+    "comparison": {
+      "output_energy": {
+        "simulated": "80-170 nJ",
+        "experimental": "63.1 nJ",
+        "discrepancy": "实验值低于模拟下限 21.1%，低于模拟中值 50.8%",
+        "relative_error": "-21.1% to -62.9%"
+      },
+      "spectral_fwhm": {
+        "simulated": "3.2 nm",
+        "experimental": "2.73 nm",
+        "discrepancy": "实验值窄 14.7%",
+        "relative_error": "-14.7%"
+      },
+      "pulse_width": {
+        "simulated": "8.5 ps",
+        "experimental": "10.4 ps",
+        "discrepancy": "实验值宽 22.4%",
+        "relative_error": "+22.4%"
+      },
+      "spectral_side_peaks": {
+        "simulated": "未报告",
+        "experimental": "8 (fbw=0.42)",
+        "discrepancy": "模拟未预测旁峰结构"
+      },
+      "filter_lock_threshold": {
+        "simulated": "未报告",
+        "experimental": "<0.65 nm",
+        "discrepancy": "模拟未预测锁模滤波器带宽下限"
+      }
+    },
+    "cause_analysis": {
+      "physical_factors": [
+        {
+          "factor": "腔内损耗低估",
+          "evidence": "实验能量 63.1 nJ 远低于模拟下限 80 nJ，且脉冲更宽、光谱更窄，符合高损耗腔特征",
+          "confidence": "high"
+        },
+        {
+          "factor": "PBS 反馈链路实际增益低于模拟",
+          "evidence": "模拟假设净增益 +0.3 dB，但实验能量偏低 50%+ 表明实际增益可能为负或接近零",
+          "confidence": "high"
+        },
+        {
+          "factor": "滤波器带宽限制引入额外损耗",
+          "evidence": "实验发现 filter <0.65 nm 才能锁模，表明窄滤波引入显著损耗，模拟可能未建模此非线性损耗机制",
+          "confidence": "medium"
+        },
+        {
+          "factor": "光谱旁峰指示非线性相位调制未充分建模",
+          "evidence": "8 个旁峰 (fbw=0.42) 表明存在显著的自相位调制或交叉相位调制效应，模拟可能低估了非线性系数",
+          "confidence": "medium"
+        }
+      ],
+      "model_errors": [
+        {
+          "factor": "增益饱和模型过于理想化",
+          "evidence": "模拟输出能量范围 80-170 nJ 跨度 2.1x，但实验值落在范围外，表明增益动态模型参数偏差",
+          "confidence": "high"
+        },
+        {
+          "factor": "未建模滤波器带宽对锁模的阈值效应",
+          "evidence": "实验明确显示 <0.65 nm 是锁模必要条件，模拟未输出此约束",
+          "confidence": "high"
+        },
+        {
+          "factor": "色散管理参数可能偏差",
+          "evidence": "脉冲宽度 10.4 ps vs 8.5 ps (+22%) 和光谱宽度 2.73 nm vs 3.2 nm (-15%) 的乘积 (时间带宽积) 变化表明色散补偿不匹配",
+          "confidence": "medium"
+        },
+        {
+          "factor": "非线性系数 (n2) 或有效面积低估",
+          "evidence": "旁峰结构是强非线性标志，模拟未预测旁峰表明非线性效应被低估",
+          "confidence": "medium"
+        }
+      ],
+      "measurement_errors": [
+        {
+          "factor": "能量测量耦合损耗",
+          "evidence": "实验能量测量可能包含输出耦合器后的插入损耗，导致读数偏低 10-20%",
+          "confidence": "low"
+        },
+        {
+          "factor": "自相关仪标定误差",
+          "evidence": "脉冲宽度 10.4 ps 测量可能受自相关仪响应函数展宽影响，实际脉宽可能更接近模拟值",
+          "confidence": "low"
+        },
+        {
+          "factor": "光谱仪分辨率限制",
+          "evidence": "FWHM 2.73 nm 测量可能受 OSA 分辨率带宽影响，实际 FWHM 可能略窄",
+          "confidence": "low"
+        }
+      ]
+    },
+    "improvement_suggestions": [
+      {
+        "priority": 1,
+        "action": "校准腔内损耗参数",
+        "detail": "将模拟中的腔内往返损耗从当前值增加 30-50%，使输出能量降至 60-70 nJ 范围，匹配实验值",
+        "expected_impact": "能量、脉宽、光谱宽度同时收敛"
+      },
+      {
+        "priority": 2,
+        "action": "加入滤波器带宽约束模型",
+        "detail": "在模拟中引入可调谐带通滤波器模型，扫描带宽 0.4-1.0 nm，复现锁模阈值条件 <0.65 nm",
+        "expected_impact": "预测锁模稳定性边界"
+      },
+      {
+        "priority": 3,
+        "action": "增加非线性相位调制项",
+        "detail": "在 Ginzburg-Landau 方程中加入高阶非线性项 (自陡峭、拉曼效应)，或增加非线性系数 n2 10-20%",
+        "expected_impact": "复现光谱旁峰结构"
+      },
+      {
+        "priority": 4,
+        "action": "验证 PBS 反馈链路实际增益",
+        "detail": "在实验中直接测量 PBS 反馈链路的插入损耗和增益，更新模拟中的净增益参数",
+        "expected_impact": "消除能量偏差主因"
+      },
+      {
+        "priority": 5,
+        "action": "扫描色散管理参数空间",
+        "detail": "在模拟中扫描腔内色散值 ±20%，寻找使脉宽 10.4 ps 且光谱 2.73 nm 的参数组合",
+        "expected_impact": "匹配时间带宽积"
+      }
+    ],
+    "summary": "实验与模拟的主要偏差集中在输出能量（-50%）和光谱旁峰结构（未预测）。最可能的原因是腔内损耗低估和 PBS 反馈链路实际增益低于模拟假设。模型改进应优先校准损耗参数和加入滤波器带宽约束。测量误差影响较小，不足以解释主要偏差。"
+  },
+  "raw_text": "```json\n{\n  \"comparison\": {\n    \"output_energy\": {\n      \"simulated\": \"80-170 nJ\",\n      \"experimental\": \"63.1 nJ\",\n      \"discrepancy\": \"实验值低于模拟下限 21.1%，低于模拟中值 50.8%\",\n      \"relative_error\": \"-21.1% to -62.9%\"\n    },\n    \"spectral_fwhm\": {\n      \"simulated\": \"3.2 nm\",\n      \"experimental\": \"2.73 nm\",\n      \"discrepancy\": \"实验值窄 14.7%\",\n      \"relative_error\": \"-14.7%\"\n    },\n    \"pulse_width\": {\n      \"simulated\": \"8.5 ps\",\n      \"experimental\": \"10.4 ps\",\n      \"discrepancy\": \"实验值宽 22.4%\",\n      \"relative_error\": \"+22.4%\"\n    },\n    \"spectral_side_peaks\": {\n      \"simulated\": \"未报告\",\n      \"experimental\": \"8 (fbw=0.42)\",\n      \"discrepancy\": \"模拟未预测旁峰结构\"\n    },\n    \"filter_lock_threshold\": {\n      \"simulated\": \"未报告\",\n      \"experimental\": \"<0.65 nm\",\n      \"discrepancy\": \"模拟未预测锁模滤波器带宽下限\"\n    }\n  },\n  \"cause_analysis\": {\n    \"physical_factors\": [\n      {\n        \"factor\": \"腔内损耗低估\",\n        \"evidence\": \"实验能量 63.1 nJ 远低于模拟下限 80 nJ，且脉冲更宽、光谱更窄，符合高损耗腔特征\",\n        \"confidence\": \"high\"\n      },\n      {\n        \"factor\": \"PBS 反馈链路实际增益低于模拟\",\n        \"evidence\": \"模拟假设净增益 +0.3 dB，但实验能量偏低 50%+ 表明实际增益可能为负或接近零\",\n        \"confidence\": \"high\"\n      },\n      {\n        \"factor\": \"滤波器带宽限制引入额外损耗\",\n        \"evidence\": \"实验发现 filter <0.65 nm 才能锁模，表明窄滤波引入显著损耗，模拟可能未建模此非线性损耗机制\",\n        \"confidence\": \"medium\"\n      },\n      {\n        \"factor\": \"光谱旁峰指示非线性相位调制未充分建模\",\n        \"evidence\": \"8 个旁峰 (fbw=0.42) 表明存在显著的自相位调制或交叉相位调制效应，模拟可能低估了非线性系数\",\n        \"confidence\": \"medium\"\n      }\n    ],\n    \"model_errors\": [\n      {\n        \"factor\": \"增益饱和模型过于理想化\",\n        \"evidence\": \"模拟输出能量范围 80-170 nJ 跨度 2.1x，但实验值落在范围外，表明增益动态模型参数偏差\",\n        \"confidence\": \"high\"\n      },\n      {\n        \"factor\": \"未建模滤波器带宽对锁模的阈值效应\",\n        \"evidence\": \"实验明确显示 <0.65 nm 是锁模必要条件，模拟未输出此约束\",\n        \"confidence\": \"high\"\n      },\n      {\n        \"factor\": \"色散管理参数可能偏差\",\n        \"evidence\": \"脉冲宽度 10.4 ps vs 8.5 ps (+22%) 和光谱宽度 2.73 nm vs 3.2 nm (-15%) 的乘积 (时间带宽积) 变化表明色散补偿不匹配\",\n        \"confidence\": \"medium\"\n      },\n      {\n        \"factor\": \"非线性系数 (n2) 或有效面积低估\",\n        \"evidence\": \"旁峰结构是强非线性标志，模拟未预测旁峰表明非线性效应被低估\",\n        \"confidence\": \"medium\"\n      }\n    ],\n    \"measurement_errors\": [\n      {\n        \"factor\": \"能量测量耦合损耗\",\n        \"evidence\": \"实验能量测量可能包含输出耦合器后的插入损耗，导致读数偏低 10-20%\",\n        \"confidence\": \"low\"\n      },\n      {\n        \"factor\": \"自相关仪标定误差\",\n        \"evidence\": \"脉冲宽度 10.4 ps 测量可能受自相关仪响应函数展宽影响，实际脉宽可能更接近模拟值\",\n        \"confidence\": \"low\"\n      },\n      {\n        \"factor\": \"光谱仪分辨率限制\",\n        \"evidence\": \"FWHM 2.73 nm 测量可能受 OSA 分辨率带宽影响，实际 FWHM 可能略窄\",\n        \"confidence\": \"low\"\n      }\n    ]\n  },\n  \"improvement_suggestions\": [\n    {\n      \"priority\": 1,\n      \"action\": \"校准腔内损耗参数\",\n      \"detail\": \"将模拟中的腔内往返损耗从当前值增加 30-50%，使输出能量降至 60-70 nJ 范围，匹配实验值\",\n      \"expected_impact\": \"能量、脉宽、光谱宽度同时收敛\"\n    },\n    {\n      \"priority\": 2,\n      \"action\": \"加入滤波器带宽约束模型\",\n      \"detail\": \"在模拟中引入可调谐带通滤波器模型，扫描带宽 0.4-1.0 nm，复现锁模阈值条件 <0.65 nm\",\n      \"expected_impact\": \"预测锁模稳定性边界\"\n    },\n    {\n      \"priority\": 3,\n      \"action\": \"增加非线性相位调制项\",\n      \"detail\": \"在 Ginzburg-Landau 方程中加入高阶非线性项 (自陡峭、拉曼效应)，或增加非线性系数 n2 10-20%\",\n      \"expected_impact\": \"复现光谱旁峰结构\"\n    },\n    {\n      \"priority\": 4,\n      \"action\": \"验证 PBS 反馈链路实际增益\",\n      \"detail\": \"在实验中直接测量 PBS 反馈链路的插入损耗和增益，更新模拟中的净增益参数\",\n      \"expected_impact\": \"消除能量偏差主因\"\n    },\n    {\n      \"priority\": 5,\n      \"action\": \"扫描色散管理参数空间\",\n      \"detail\": \"在模拟中扫描腔内色散值 ±20%，寻找使脉宽 10.4 ps 且光谱 2.73 nm 的参数组合\",\n      \"expected_impact\": \"匹配时间带宽积\"\n    }\n  ],\n  \"summary\": \"实验与模拟的主要偏差集中在输出能量（-50%）和光谱旁峰结构（未预测）。最可能的原因是腔内损耗低估和 PBS 反馈链路实际增益低于模拟假设。模型改进应优先校准损耗参数和加入滤波器带宽约束。测量误差影响较小，不足以解释主要偏差。\"\n}\n```",
+  "model": "deepseek-chat",
+  "usage": {
+    "prompt_tokens": 977,
+    "completion_tokens": 1422,
+    "total_tokens": 2399
+  },
+  "finish_reason": "stop"
+}

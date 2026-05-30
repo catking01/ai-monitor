@@ -1,0 +1,29 @@
+{
+  "status": "pass",
+  "action": "api_call",
+  "result": {
+    "status": "pass",
+    "action": "analyze",
+    "result": {
+      "asymmetry_causes": [
+        "增益介质增益谱不对称（Yb:YAG 或 Yb:fiber 在 1030 nm 附近增益峰不对称）",
+        "腔内净色散符号与大小导致 Kelly 边带强度不对称（负色散区左侧边带更强）",
+        "自相位调制（SPM）与色散耦合产生光谱倾斜",
+        "增益饱和效应使脉冲前后沿不对称，影响旁峰分布"
+      ],
+      "tod_contribution": "Martinez 展展器引入的三阶色散（TOD）约为 0.5–1 ps³，会破坏 Kelly 边带对称性：TOD 使左侧边带频率偏移增大、右侧减小，同时改变边带相对强度，是左侧 3 个更强、右侧 5 个更弱的重要成因",
+      "raman_contribution": "拉曼效应（若增益介质为光纤）引入脉冲内拉曼散射，导致光谱红移和不对称展宽，增强长波侧旁峰，但本案例右侧旁峰更弱，说明拉曼效应非主导",
+      "gamma_contribution": "非线性系数 γ 影响 SPM 强度：高 γ 增强光谱展宽和边带强度，但不对称性主要由色散和增益谱决定；γ 均匀增大时两侧边带强度同步增加，不直接导致不对称",
+      "summary": "旁峰不对称主要由 TOD 和增益谱不对称共同导致：TOD 破坏 Kelly 边带对称性，增益谱不对称使左侧边带获得更高增益；拉曼效应贡献较小，γ 参数仅影响整体强度"
+    },
+    "cause": null
+  },
+  "raw_text": "{\"status\":\"pass\",\"action\":\"analyze\",\"result\":{\"asymmetry_causes\":[\"增益介质增益谱不对称（Yb:YAG 或 Yb:fiber 在 1030 nm 附近增益峰不对称）\",\"腔内净色散符号与大小导致 Kelly 边带强度不对称（负色散区左侧边带更强）\",\"自相位调制（SPM）与色散耦合产生光谱倾斜\",\"增益饱和效应使脉冲前后沿不对称，影响旁峰分布\"],\"tod_contribution\":\"Martinez 展展器引入的三阶色散（TOD）约为 0.5–1 ps³，会破坏 Kelly 边带对称性：TOD 使左侧边带频率偏移增大、右侧减小，同时改变边带相对强度，是左侧 3 个更强、右侧 5 个更弱的重要成因\",\"raman_contribution\":\"拉曼效应（若增益介质为光纤）引入脉冲内拉曼散射，导致光谱红移和不对称展宽，增强长波侧旁峰，但本案例右侧旁峰更弱，说明拉曼效应非主导\",\"gamma_contribution\":\"非线性系数 γ 影响 SPM 强度：高 γ 增强光谱展宽和边带强度，但不对称性主要由色散和增益谱决定；γ 均匀增大时两侧边带强度同步增加，不直接导致不对称\",\"summary\":\"旁峰不对称主要由 TOD 和增益谱不对称共同导致：TOD 破坏 Kelly 边带对称性，增益谱不对称使左侧边带获得更高增益；拉曼效应贡献较小，γ 参数仅影响整体强度\"},\"cause\":null}",
+  "model": "deepseek-chat",
+  "usage": {
+    "prompt_tokens": 524,
+    "completion_tokens": 347,
+    "total_tokens": 871
+  },
+  "finish_reason": "stop"
+}

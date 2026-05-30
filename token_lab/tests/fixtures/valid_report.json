@@ -1,0 +1,17 @@
+{
+  "generated_at": "2026-05-21T12:00:00",
+  "conversations_analyzed": 10,
+  "aggregate": {
+    "thinking": 1000,
+    "markdown": 500,
+    "prose": 200,
+    "tool_verbose": 3000,
+    "redundant": 0,
+    "reflection": 100,
+    "essential": 5200,
+    "waste_total": 4800,
+    "total": 10000,
+    "waste_pct": 48.0
+  },
+  "per_conversation": []
+}

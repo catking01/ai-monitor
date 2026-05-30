@@ -1,0 +1,41 @@
+{
+  "status": "pass",
+  "action": "api_call",
+  "result": {
+    "model_comparison": {
+      "steady_state": {
+        "valid_conditions": "脉冲宽度远大于上能级寿命（~1 ms），重复频率低（<1 kHz），泵浦功率恒定",
+        "invalid_conditions": "脉冲宽度<μs，重复频率>10 kHz，或脉冲间隔<上能级恢复时间"
+      },
+      "dynamic_rate_equations": {
+        "required_conditions": "脉冲宽度ns级，重复频率MHz，或双向脉冲间隔<2 ns",
+        "reason": "N2动态平衡时间~ms，2 ns传输时间内增益变化不可忽略"
+      }
+    },
+    "pump_recovery_impact": {
+      "time_scale": "上能级寿命~1 ms，泵浦恢复时间常数~100 μs",
+      "multi_pulse_competition": "若脉冲间隔<100 μs，后脉冲增益显著降低；间隔>1 ms时近似独立",
+      "bidirectional_case": "CW与CCW间隔2 ns，增益竞争完全由动态方程描述"
+    },
+    "spatial_step_solution": {
+      "necessity": "是",
+      "reason": "增益沿光纤非均匀分布（泵浦吸收、信号放大），每个空间步长需解时间依赖速率方程以捕获N2(z,t)演化",
+      "implementation": "采用分步法：空间步长Δz=1 cm，时间步长Δt=1 ps，耦合双向光场与速率方程"
+    },
+    "recommendation": {
+      "model": "动态速率方程模型，空间和时间离散求解",
+      "key_equations": "∂N2/∂t = (σ_ap N1 - σ_ep N2)Φ_p/ħω_p + (σ_as N1 - σ_es N2)Φ_s/ħω_s - N2/τ",
+      "boundary_conditions": "双向脉冲注入，泵浦双向或单向",
+      "numerical_method": "RK4或Crank-Nicolson，Δz=0.5-1 cm，Δt=0.1-1 ps",
+      "validation": "对比稳态解（长脉冲/低重频极限）与实验增益曲线"
+    }
+  },
+  "raw_text": "{\n  \"model_comparison\": {\n    \"steady_state\": {\n      \"valid_conditions\": \"脉冲宽度远大于上能级寿命（~1 ms），重复频率低（<1 kHz），泵浦功率恒定\",\n      \"invalid_conditions\": \"脉冲宽度<μs，重复频率>10 kHz，或脉冲间隔<上能级恢复时间\"\n    },\n    \"dynamic_rate_equations\": {\n      \"required_conditions\": \"脉冲宽度ns级，重复频率MHz，或双向脉冲间隔<2 ns\",\n      \"reason\": \"N2动态平衡时间~ms，2 ns传输时间内增益变化不可忽略\"\n    }\n  },\n  \"pump_recovery_impact\": {\n    \"time_scale\": \"上能级寿命~1 ms，泵浦恢复时间常数~100 μs\",\n    \"multi_pulse_competition\": \"若脉冲间隔<100 μs，后脉冲增益显著降低；间隔>1 ms时近似独立\",\n    \"bidirectional_case\": \"CW与CCW间隔2 ns，增益竞争完全由动态方程描述\"\n  },\n  \"spatial_step_solution\": {\n    \"necessity\": \"是\",\n    \"reason\": \"增益沿光纤非均匀分布（泵浦吸收、信号放大），每个空间步长需解时间依赖速率方程以捕获N2(z,t)演化\",\n    \"implementation\": \"采用分步法：空间步长Δz=1 cm，时间步长Δt=1 ps，耦合双向光场与速率方程\"\n  },\n  \"recommendation\": {\n    \"model\": \"动态速率方程模型，空间和时间离散求解\",\n    \"key_equations\": \"∂N2/∂t = (σ_ap N1 - σ_ep N2)Φ_p/ħω_p + (σ_as N1 - σ_es N2)Φ_s/ħω_s - N2/τ\",\n    \"boundary_conditions\": \"双向脉冲注入，泵浦双向或单向\",\n    \"numerical_method\": \"RK4或Crank-Nicolson，Δz=0.5-1 cm，Δt=0.1-1 ps\",\n    \"validation\": \"对比稳态解（长脉冲/低重频极限）与实验增益曲线\"\n  }\n}",
+  "model": "deepseek-chat",
+  "usage": {
+    "prompt_tokens": 205,
+    "completion_tokens": 481,
+    "total_tokens": 686
+  },
+  "finish_reason": "stop"
+}

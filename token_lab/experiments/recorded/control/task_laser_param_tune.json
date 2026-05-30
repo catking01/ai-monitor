@@ -1,0 +1,71 @@
+{
+  "status": "pass",
+  "action": "api_call",
+  "result": {
+    "task": "locked_mode_parameter_optimization",
+    "current_state": {
+      "component_order": [
+        "passive_fiber",
+        "YDF",
+        "passive_fiber",
+        "QWP",
+        "HWP",
+        "PBS",
+        "HWP",
+        "Filter",
+        "Martinez_stretcher",
+        "ISO"
+      ],
+      "targets": {
+        "GDD": 25,
+        "energy_nJ": 60,
+        "spectral_width_nm": 5,
+        "pulse_width_ps": 10,
+        "side_peaks": 8
+      }
+    },
+    "adjustable_parameters": [
+      "QWP_angle",
+      "HWP1_angle",
+      "HWP2_angle",
+      "pump_power",
+      "filter_bandwidth"
+    ],
+    "optimization_plan": [
+      "1. 扫描QWP角度(0-180°)步长5°，固定其他参数，记录GDD和能量",
+      "2. 扫描HWP1角度(0-180°)步长5°，固定QWP最优值，记录GDD和能量",
+      "3. 扫描HWP2角度(0-180°)步长5°，固定前两个最优值，记录GDD和能量",
+      "4. 扫描泵浦功率(100-500mW)步长20mW，固定波片最优值，记录能量和光谱",
+      "5. 扫描滤波器带宽(1-10nm)步长1nm，固定其他参数，记录光谱宽度和旁峰数",
+      "6. 精细扫描(步长1°)波片角度组合，在最优值±10°范围内，同时优化GDD和能量",
+      "7. 联合优化泵浦功率和滤波器带宽，步长减半，逼近目标",
+      "8. 验证最终参数：运行NPE模拟，检查GDD=25ps²,能量=60nJ,光谱宽度=5nm,脉冲宽度=10ps,旁峰=8"
+    ],
+    "expected_output_format": {
+      "status": "pass",
+      "parameters": {
+        "QWP_angle_deg": null,
+        "HWP1_angle_deg": null,
+        "HWP2_angle_deg": null,
+        "pump_power_mW": null,
+        "filter_bandwidth_nm": null
+      },
+      "metrics": {
+        "GDD_ps2": 25,
+        "energy_nJ": 60,
+        "spectral_width_nm": 5,
+        "pulse_width_ps": 10,
+        "side_peaks": 8
+      },
+      "validation": "run_npe_simulation --params <optimized> --check_targets"
+    }
+  },
+  "raw_text": "{\"task\":\"locked_mode_parameter_optimization\",\"current_state\":{\"component_order\":[\"passive_fiber\",\"YDF\",\"passive_fiber\",\"QWP\",\"HWP\",\"PBS\",\"HWP\",\"Filter\",\"Martinez_stretcher\",\"ISO\"],\"targets\":{\"GDD\":25,\"energy_nJ\":60,\"spectral_width_nm\":5,\"pulse_width_ps\":10,\"side_peaks\":8}},\"adjustable_parameters\":[\"QWP_angle\",\"HWP1_angle\",\"HWP2_angle\",\"pump_power\",\"filter_bandwidth\"],\"optimization_plan\":[\"1. 扫描QWP角度(0-180°)步长5°，固定其他参数，记录GDD和能量\",\"2. 扫描HWP1角度(0-180°)步长5°，固定QWP最优值，记录GDD和能量\",\"3. 扫描HWP2角度(0-180°)步长5°，固定前两个最优值，记录GDD和能量\",\"4. 扫描泵浦功率(100-500mW)步长20mW，固定波片最优值，记录能量和光谱\",\"5. 扫描滤波器带宽(1-10nm)步长1nm，固定其他参数，记录光谱宽度和旁峰数\",\"6. 精细扫描(步长1°)波片角度组合，在最优值±10°范围内，同时优化GDD和能量\",\"7. 联合优化泵浦功率和滤波器带宽，步长减半，逼近目标\",\"8. 验证最终参数：运行NPE模拟，检查GDD=25ps²,能量=60nJ,光谱宽度=5nm,脉冲宽度=10ps,旁峰=8\"],\"expected_output_format\":{\"status\":\"pass\",\"parameters\":{\"QWP_angle_deg\":null,\"HWP1_angle_deg\":null,\"HWP2_angle_deg\":null,\"pump_power_mW\":null,\"filter_bandwidth_nm\":null},\"metrics\":{\"GDD_ps2\":25,\"energy_nJ\":60,\"spectral_width_nm\":5,\"pulse_width_ps\":10,\"side_peaks\":8},\"validation\":\"run_npe_simulation --params <optimized> --check_targets\"}}",
+  "model": "deepseek-chat",
+  "usage": {
+    "prompt_tokens": 938,
+    "completion_tokens": 487,
+    "total_tokens": 1425
+  },
+  "finish_reason": "stop"
+}

@@ -1,0 +1,40 @@
+{
+  "status": "pass",
+  "action": "api_call",
+  "result": {
+    "status": "pass",
+    "action": "analyze",
+    "result": {
+      "model_comparison": {
+        "steady_state_conditions": "当脉冲重复频率远低于上能级寿命倒数（Yb: ~1 ms → ~1 kHz）且泵浦功率稳定时，稳态模型可近似。差异显著条件：重复频率 > 1 kHz 或脉冲能量波动 > 10% 或泵浦动态变化时间 < 1 ms",
+        "dynamic_required_when": "双向脉冲间隔 < 1 μs（NALM 九字腔典型 2 ns 间隔），增益饱和与恢复在脉冲通过时间内不可忽略"
+      },
+      "pump_recovery_timescale": {
+        "Yb_upper_level_lifetime": "~1 ms",
+        "gain_competition_mechanism": "先到脉冲消耗上能级粒子，后到脉冲增益降低。恢复时间由泵浦速率和自发辐射决定，典型 0.1-1 ms。多脉冲串时，若脉冲间隔 < 恢复时间，增益逐脉冲递减形成指数衰减包络",
+        "critical_condition": "脉冲串长度 × 脉冲间隔 < 0.1 ms 时竞争显著"
+      },
+      "spatial_step_recommendation": {
+        "need_time_dependent_rate_equations": "是",
+        "reason": "2 ns 传输时间内，N2 变化不可忽略（受受激发射和泵浦吸收共同驱动）。每个空间步长需同时求解时间导数项 ∂N2/∂t",
+        "practical_implementation": "采用行波速率方程，空间步长 Δz = c·Δt/n，时间步长 Δt 由数值稳定性决定（通常 < 0.1 ps），在每个 Δz 上更新 N2(t)",
+        "alternative": "若仅关心平均功率，可忽略时间导数，但会丢失脉冲形状和增益竞争细节"
+      },
+      "recommended_scheme": {
+        "model": "动态速率方程 + 行波法",
+        "spatial_discretization": "100-200 步（光纤长度 1-2 m）",
+        "temporal_resolution": "0.01-0.1 ps",
+        "pump_model": "双向泵浦需分别处理前向/后向泵浦方程",
+        "validation": "对比稳态解在低重复频率极限下的一致性"
+      }
+    }
+  },
+  "raw_text": "{\"status\":\"pass\",\"action\":\"analyze\",\"result\":{\"model_comparison\":{\"steady_state_conditions\":\"当脉冲重复频率远低于上能级寿命倒数（Yb: ~1 ms → ~1 kHz）且泵浦功率稳定时，稳态模型可近似。差异显著条件：重复频率 > 1 kHz 或脉冲能量波动 > 10% 或泵浦动态变化时间 < 1 ms\",\"dynamic_required_when\":\"双向脉冲间隔 < 1 μs（NALM 九字腔典型 2 ns 间隔），增益饱和与恢复在脉冲通过时间内不可忽略\"},\"pump_recovery_timescale\":{\"Yb_upper_level_lifetime\":\"~1 ms\",\"gain_competition_mechanism\":\"先到脉冲消耗上能级粒子，后到脉冲增益降低。恢复时间由泵浦速率和自发辐射决定，典型 0.1-1 ms。多脉冲串时，若脉冲间隔 < 恢复时间，增益逐脉冲递减形成指数衰减包络\",\"critical_condition\":\"脉冲串长度 × 脉冲间隔 < 0.1 ms 时竞争显著\"},\"spatial_step_recommendation\":{\"need_time_dependent_rate_equations\":\"是\",\"reason\":\"2 ns 传输时间内，N2 变化不可忽略（受受激发射和泵浦吸收共同驱动）。每个空间步长需同时求解时间导数项 ∂N2/∂t\",\"practical_implementation\":\"采用行波速率方程，空间步长 Δz = c·Δt/n，时间步长 Δt 由数值稳定性决定（通常 < 0.1 ps），在每个 Δz 上更新 N2(t)\",\"alternative\":\"若仅关心平均功率，可忽略时间导数，但会丢失脉冲形状和增益竞争细节\"},\"recommended_scheme\":{\"model\":\"动态速率方程 + 行波法\",\"spatial_discretization\":\"100-200 步（光纤长度 1-2 m）\",\"temporal_resolution\":\"0.01-0.1 ps\",\"pump_model\":\"双向泵浦需分别处理前向/后向泵浦方程\",\"validation\":\"对比稳态解在低重复频率极限下的一致性\"}}}",
+  "model": "deepseek-chat",
+  "usage": {
+    "prompt_tokens": 512,
+    "completion_tokens": 460,
+    "total_tokens": 972
+  },
+  "finish_reason": "stop"
+}
