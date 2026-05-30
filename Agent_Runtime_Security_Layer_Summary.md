@@ -210,7 +210,25 @@ echo '{"tool_name":"Write","tool_input":{"file_path":"/Users/catking/.ssh/test"}
 | 凭据保护 | 9/10 | SSH/Keychain/AWS/GCloud/Kube/Docker |
 | 系统配置保护 | 8.5/10 | defaults write/launchctl/security |
 | 数据泄漏防护 | 7.5/10 | Write/Edit 已统一，网络出口需代理层 |
-| Runtime 完整性 | 7/10 | Hook SHA256 校验未实现 |
-| 综合 | **8.8/10** | |
+| Runtime 完整性 | 8.5/10 | SessionStart + PreToolUse 双重校验 |
+| 综合 | **9.0/10** | |
 
-下一步：Hook 完整性校验 + 网络代理审计层 → 目标 9.3~9.5/10
+## 10. Hook SHA256 完整性校验
+
+| 组件 | 文件 | 机制 |
+|------|------|------|
+| Manifest | `~/.claude/hooks/manifest.json` | 所有 hook 文件的 SHA256 + size 基线 |
+| SessionStart | `~/.claude/hooks/verify_integrity.py` | 会话启动时全量校验 (fail-open + warning) |
+| PreToolUse 自检 | `safe_delete_gate.py` main() | 每会话首次工具调用时自校验 (fail-closed deny) |
+| 生成器 | `~/.claude/hooks/generate_manifest.py` | 修改 hook 后运行更新基线 |
+
+校验流程:
+```
+SessionStart → verify_integrity.py → 全量 SHA256 → pass/warn
+     +
+PreToolUse first call → safe_delete_gate.py → 自校验 → pass/deny-all
+```
+
+篡改 hook 后未更新 manifest → 首次工具调用时 deny 所有操作。
+
+下一步：网络代理审计层 → 目标 9.5/10
